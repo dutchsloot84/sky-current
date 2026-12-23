@@ -1,0 +1,47 @@
+SKY CURRENT - PROTOTYPE ARCHITECTURE
+
+Scope: one playable arena. Lightning remains disabled here for later levels.
+
+arena.gd owns the scene loop, player logic, combat, score,
+game states and most rendering. Refactoring remains incremental.
+
+platform_collision.gd owns living-body floor and edge geometry. Balloons
+may pass through platforms; finished enemies fall through them.
+
+bubble_field.gd owns bubble positions, spawn, movement and collection.
+Its update returns a count; arena.gd awards points and shows feedback.
+The arena reads the positions for drawing and calls reset on restart.
+
+arena_sprites.gd contains stateless atlas and tumble drawing helpers.
+Call them only during the arena draw pass. ART_GUIDE.txt covers the art.
+
+Validation: bubble spawn, rising, +50 collection and restart clearing
+were observed. Atlas balloons, parachute and a finished enemy tumbling
+were observed after extraction. No runtime errors appeared in those runs.
+
+Profiling spot check: embedded debug run, Godot 4.8 Compatibility,
+Apple M3 Pro. Sampled frame times were about 8 ms; displayed script
+function totals were roughly 0.16-0.53 ms. This is not a benchmark across
+devices or a reason to claim optimization. Profile again after changes.
+
+fish_controller.gd owns leap, capture, cooldown and splash state.
+The arena applies its events, life/score changes and rendering.
+
+enemy_motion.gd advances one enemy's motion and timers using
+platform collision. It returns position/velocity or an empty result
+for offscreen removal. The arena owns combat and enemy separation.
+
+Validation: normal runs showed enemy flight, player balloon loss and
+life loss. A controlled setup exercised parachute descent, landing,
+reinflation and offscreen removal; the setup was removed. A fish
+capture and splash were observed in a controlled run. No runtime
+errors were reported in these runs.
+A second controlled setup showed POP +100, FINISHED +200 and a
+tumble through a platform. The setup was removed afterward.
+
+Follow-up profile: sampled frames were about 6.9-9.2 ms and
+displayed script totals about 0.19-0.47 ms on this M3 Pro debug run.
+These spot samples are not a benchmark or an optimization claim.
+
+Next: retest enemy pop/finish, body bounce, fish enemy capture and
+cooldown, pause, restart and clear; then separate combat incrementally.
