@@ -1,0 +1,27 @@
+# Sky Current — Art & Animation Guide
+
+Prototype reference • December 2026
+Use courier_handflap.png, enemy_handflap_upright.png and objects.png as the current character and object references. Keep the game original rather than copying Balloon Fight art.
+
+## Visual direction
+- Whimsical sky-courier adventure with polished, illustrated steampunk details. Rounded forms, clear silhouettes and expressive poses should read at gameplay size.
+- Use deep navy for the quieter sky and water. Reserve luminous cyan and warm gold/ivory for the courier; coral, magenta and dark plum distinguish enemies and the fish. Highlights are accents, not a full-screen glow.
+- Keep dark contours, soft dimensional shading and bright upper-left highlights consistent. Materials should feel cohesive: glossy balloons, painted fabric and warm metal fittings.
+- Platforms and hazards must be legible against the backdrop without hiding characters or pickups. Use image assets for environment and hazards; preserve lightning for later levels.
+- Balloon flight uses flapping hands, not wings. Keep separately rendered balloons and their combat hitboxes aligned to visible attachment points in every pose.
+
+## Sprite construction
+- Deliver transparent RGBA PNGs without background, checkerboard, text or borders. Leave enough padding for outlines and motion.
+- The current courier and enemy sheets use four equal cells in a 2 x 2 grid. Keep each sequence on a fixed-size canvas with one stable pivot and consistent scale; do not crop different poses differently.
+- Preserve costume, colors, proportions, facing and key landmarks across frames. Animate pose and expression without changing the character's identity.
+- The prototype uses a 960 x 540 world, 64 x 64 character draw areas, 48 x 60 balloon areas and a 100 x 100 fish area. Check silhouettes and fine details at those sizes; visual dimensions are separate from gameplay hitboxes.
+
+## Animation
+- Use readable anticipation, action and recovery. Keep frame order and timing documented; test loops and transitions in-game for jitter, clipping and pivot drift.
+- For the fish, make a clear head-first lunge, bite/hold, swallow and submerge with a splash. Supply consistent purpose-made frames or sprites for these beats rather than relying on a static fish alone. The existing fish art faces right; an upward pose must keep its mouth and victim relationship clear.
+- Balloon inflation should visibly grow from small to full while the grounded enemy remains vulnerable. A finished enemy should tumble without a balloon and fall through platforms; parachuting and reinflation must remain distinct.
+
+## Delivery checklist
+- Name assets by subject and action; record frame layout, pivot, timing and any source or license next to the files.
+- Compare every new frame with the matching reference sheet for palette, lighting, proportions and outline weight.
+- Preview transparent edges and test at game scale over the actual background. Verify the first and last frames, transitions, collision cues and readability during play.

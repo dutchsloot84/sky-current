@@ -29,4 +29,8 @@ A/D or Left/Right: steer • Space: flap • W or Up: rapid rise • P: pause �
 
 ## Scope and status
 
-This repository is the public project and backlog. The existing local game is the initial baseline pending migration and clean-clone verification. Preserve its own character designs and assets; do not include unrelated files, proprietary game assets, credentials or personal information. No license has been selected yet.
+This repository is the public project and backlog. This branch contains the reviewed initial Godot source baseline; clean-clone verification remains pending. Preserve its own character designs and assets; do not include unrelated files, proprietary game assets, credentials or personal information. No license has been selected yet.
+
+## Run the prototype
+
+Install Godot 4.8, import `project.godot` from this checkout, and run the main scene (F6 for the current scene or F5 for the project). The engine will regenerate its `.godot/` cache. See [asset provenance](ASSET_PROVENANCE.md). A clean clone has not yet been smoke-tested.
